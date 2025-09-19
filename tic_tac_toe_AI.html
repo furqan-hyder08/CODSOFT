@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic-Tac-Toe AI</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      margin-bottom: 15px;
+      text-shadow: 0px 0px 10px #38bdf8;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      gap: 8px;
+    }
+
+    .cell {
+      width: 100px;
+      height: 100px;
+      background: #1e293b;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2em;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .cell:hover {
+      background: #334155;
+    }
+
+    #status {
+      margin-top: 15px;
+      font-size: 18px;
+    }
+
+    button {
+      margin-top: 12px;
+      padding: 8px 15px;
+      border: none;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0284c7;
+    }
+  </style>
+</head>
+<body>
+  <h1>🤖 Tic-Tac-Toe AI vs Human 🧑</h1>
+  <div class="board" id="board"></div>
+  <div id="status">Your turn! (You are X)</div>
+  <button onclick="resetGame()">Restart Game</button>
+
+  <script>
+    const boardElement = document.getElementById("board");
+    const statusElement = document.getElementById("status");
+    let board = Array(9).fill(null);
+    let human = "X";
+    let ai = "O";
+    let gameOver = false;
+
+    // Create cells dynamically
+    board.forEach((_, i) => {
+      const cell = document.createElement("div");
+      cell.classList.add("cell");
+      cell.dataset.index = i;
+      cell.addEventListener("click", handleHumanMove);
+      boardElement.appendChild(cell);
+    });
+
+    function handleHumanMove(e) {
+      const index = e.target.dataset.index;
+      if (!board[index] && !gameOver) {
+        board[index] = human;
+        e.target.textContent = human;
+
+        if (checkWinner(board, human)) {
+          statusElement.textContent = "🎉 You Win!";
+          gameOver = true;
+          return;
+        } else if (board.every(cell => cell)) {
+          statusElement.textContent = "🤝 Draw!";
+          gameOver = true;
+          return;
+        }
+
+        // AI's turn
+        statusElement.textContent = "AI is thinking...";
+        setTimeout(() => {
+          const bestMove = minimax(board, ai).index;
+          board[bestMove] = ai;
+          document.querySelector(`[data-index='${bestMove}']`).textContent = ai;
+
+          if (checkWinner(board, ai)) {
+            statusElement.textContent = "💻 AI Wins!";
+            gameOver = true;
+          } else if (board.every(cell => cell)) {
+            statusElement.textContent = "🤝 Draw!";
+            gameOver = true;
+          } else {
+            statusElement.textContent = "Your turn!";
+          }
+        }, 500);
+      }
+    }
+
+    function checkWinner(board, player) {
+      const winPatterns = [
+        [0,1,2],[3,4,5],[6,7,8],
+        [0,3,6],[1,4,7],[2,5,8],
+        [0,4,8],[2,4,6]
+      ];
+      return winPatterns.some(pattern =>
+        pattern.every(i => board[i] === player)
+      );
+    }
+
+    // Minimax Algorithm
+    function minimax(newBoard, player) {
+      const availSpots = newBoard.map((val, i) => val ? null : i).filter(v => v !== null);
+
+      if (checkWinner(newBoard, human)) {
+        return { score: -10 };
+      } else if (checkWinner(newBoard, ai)) {
+        return { score: 10 };
+      } else if (availSpots.length === 0) {
+        return { score: 0 };
+      }
+
+      let moves = [];
+      for (let i = 0; i < availSpots.length; i++) {
+        let move = {};
+        move.index = availSpots[i];
+        newBoard[availSpots[i]] = player;
+
+        if (player === ai) {
+          let result = minimax(newBoard, human);
+          move.score = result.score;
+        } else {
+          let result = minimax(newBoard, ai);
+          move.score = result.score;
+        }
+
+        newBoard[availSpots[i]] = null;
+        moves.push(move);
+      }
+
+      let bestMove;
+      if (player === ai) {
+        let bestScore = -Infinity;
+        moves.forEach((m, i) => {
+          if (m.score > bestScore) {
+            bestScore = m.score;
+            bestMove = i;
+          }
+        });
+      } else {
+        let bestScore = Infinity;
+        moves.forEach((m, i) => {
+          if (m.score < bestScore) {
+            bestScore = m.score;
+            bestMove = i;
+          }
+        });
+      }
+
+      return moves[bestMove];
+    }
+
+    function resetGame() {
+      board.fill(null);
+      document.querySelectorAll(".cell").forEach(cell => cell.textContent = "");
+      gameOver = false;
+      statusElement.textContent = "Your turn! (You are X)";
+    }
+  </script>
+</body>
+</html>

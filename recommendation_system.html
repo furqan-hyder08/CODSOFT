@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Recommendation System</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #121212;
+      color: #f5f5f5;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #ffcc00;
+    }
+    select, button {
+      padding: 12px;
+      margin: 12px;
+      border-radius: 6px;
+      border: none;
+      font-size: 16px;
+    }
+    select {
+      background: #1f1f1f;
+      color: #f5f5f5;
+    }
+    button {
+      background: #ff6600;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #e65c00;
+    }
+    .result {
+      margin-top: 30px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #66ffcc;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚡ Smart Recommendation System ⚡</h1>
+  <p>Select a category and get awesome suggestions instantly 🚀</p>
+
+  <label for="category">Choose a category:</label>
+  <select id="category">
+    <option value="movies">Movies</option>
+    <option value="books">Books</option>
+    <option value="products">Products</option>
+  </select>
+
+  <br>
+  <button onclick="getRecommendation()">Get Recommendation 🎯</button>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    function getRecommendation() {
+      const category = document.getElementById("category").value;
+      let recommendations = [];
+
+      if (category === "movies") {
+        recommendations = [
+          "🎬 Fight club",
+          "🔥 No escape",
+          "🚀 Mr. & Mrs. Smith"
+        ];
+      } else if (category === "books") {
+        recommendations = [
+          "📖 The Alchemist – Paulo Coelho",
+          "🌌 Dune – Frank Herbert",
+          "💡 Atomic Habits – James Clear"
+        ];
+      } else if (category === "products") {
+        recommendations = [
+          "⌚ Apple Watch Series",
+          "🎧 Sony WH-1000XM5 Headphones",
+          "💪 Resistance Bands for Fitness"
+        ];
+      }
+
+      document.getElementById("result").innerHTML = 
+        "Here are some recommendations for you:<br><br>" + recommendations.join("<br>");
+    }
+  </script>
+</body>
+</html>

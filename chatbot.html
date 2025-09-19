@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatBuddy 🤖</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #89f7fe, #66a6ff); /* aqua blue gradient */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .chat-container {
+      background: #fff;
+      width: 400px;
+      height: 500px;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-box {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .message {
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 10px;
+      max-width: 75%;
+    }
+
+    .user {
+      background: #66a6ff;
+      color: white;
+      align-self: flex-end;
+    }
+
+    .bot {
+      background: #f1f1f1;
+      color: #333;
+      align-self: flex-start;
+    }
+
+    .input-area {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+
+    input {
+      flex: 1;
+      border: none;
+      padding: 12px;
+      font-size: 14px;
+      border-radius: 0;
+      outline: none;
+    }
+
+    button {
+      background: #66a6ff;
+      border: none;
+      color: white;
+      padding: 12px 18px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #4a90e2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="chat-container">
+    <div class="chat-box" id="chatBox"></div>
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="Type a message...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const rules = {
+      "hi": "Hello! 👋 How can I help you today?",
+      "how are you": "I’m doing great, thanks for asking! 😄",
+      "what is your name": "I’m ChatBuddy, your friendly AI assistant 🤖",
+      "who are top 3 famous entrepreneurs": "Elon Musk, Jeff Bezos, and Oprah Winfrey are among the most famous entrepreneurs! 🚀",
+      "bye": "Goodbye! Have a wonderful day! 🌸",
+      "help": "I can chat with you about greetings, feelings, or just keep you company 🧡"
+    };
+
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const message = input.value.trim().toLowerCase();
+      if (message === "") return;
+
+      addMessage(message, "user");
+
+      let response = rules[message] || "Hmm 🤔 I don’t quite understand that. Try asking something else!";
+      setTimeout(() => addMessage(response, "bot"), 500);
+
+      input.value = "";
+    }
+
+    function addMessage(text, sender) {
+      const chatBox = document.getElementById("chatBox");
+      const msg = document.createElement("div");
+      msg.classList.add("message", sender);
+      msg.innerText = text;
+      chatBox.appendChild(msg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  </script>
+
+</body>
+</html>
